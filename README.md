@@ -139,6 +139,8 @@ npm run package:all    # ambos en una pasada
 
 Los artefactos se generan en `release/<versión>/`.
 
+> **Sharp en builds multiplataforma.** Sharp incluye binarios nativos (libvips) distintos por plataforma, y `npm install` solo baja el del sistema donde compilas. Por eso `package:win` y `package:all` ejecutan automáticamente `scripts/fetch-sharp-binaries.mjs`, que descarga el paquete `@img/sharp-win32-x64` y lo coloca en `node_modules` sin tocar los binarios de macOS. Sin este paso, un `.exe` generado en un Mac falla al arrancar en Windows con `Could not load the "sharp" module using the win32-x64 runtime`.
+
 ### Firma de código
 
 - **macOS**: requiere una cuenta de Apple Developer. Define las variables de entorno `CSC_LINK`, `CSC_KEY_PASSWORD`, `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` y `APPLE_TEAM_ID` antes de empaquetar.

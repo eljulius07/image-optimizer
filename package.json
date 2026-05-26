@@ -37,9 +37,10 @@
     "typecheck:web": "tsc --noEmit -p tsconfig.web.json",
     "typecheck": "npm run typecheck:node && npm run typecheck:web",
     "start": "ELECTRON_RUN_AS_NODE= electron-vite preview",
+    "fetch:sharp-win": "node scripts/fetch-sharp-binaries.mjs @img/sharp-win32-x64",
     "package:mac": "electron-vite build && electron-builder --mac --universal",
-    "package:win": "electron-vite build && electron-builder --win",
-    "package:all": "electron-vite build && electron-builder -mw",
+    "package:win": "electron-vite build && npm run fetch:sharp-win && electron-builder --win",
+    "package:all": "electron-vite build && npm run fetch:sharp-win && electron-builder -mw",
     "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
