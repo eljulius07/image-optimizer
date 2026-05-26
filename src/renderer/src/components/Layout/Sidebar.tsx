@@ -5,9 +5,14 @@ import {
   BookMarked,
   History,
   Settings,
+  Github,
 } from 'lucide-react';
 import { useAppStore, type ViewKey } from '../../stores/appStore';
 import { cn } from '../../utils/cn';
+
+const isMac = window.api.platform === 'darwin';
+const REPO_URL = 'https://github.com/eljulius07/image-optimizer';
+const GITHUB_USER_URL = 'https://github.com/eljulius07';
 
 interface NavItem {
   key: ViewKey;
@@ -30,7 +35,12 @@ export function Sidebar() {
 
   return (
     <aside className="flex w-60 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-      <div className="titlebar-drag flex h-14 items-center gap-3 px-5">
+      <div
+        className={cn(
+          'titlebar-drag flex items-center gap-3 px-5',
+          isMac ? 'h-[5.25rem] pt-7' : 'h-14',
+        )}
+      >
         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 text-white font-bold">
           I
         </div>
@@ -67,8 +77,21 @@ export function Sidebar() {
       </nav>
 
       <div className="px-5 py-3 border-t border-slate-200 dark:border-slate-800">
-        <div className="text-[10px] text-slate-500 dark:text-slate-400">
-          v1.0.0 · Sharp · Electron
+        <div className="flex items-center justify-between gap-2">
+          <button
+            onClick={() => window.api.openExternal(GITHUB_USER_URL)}
+            className="text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 truncate"
+            title="Ver perfil en GitHub"
+          >
+            @eljulius07
+          </button>
+          <button
+            onClick={() => window.api.openExternal(REPO_URL)}
+            title="Ver repositorio en GitHub"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors shrink-0"
+          >
+            <Github className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </aside>

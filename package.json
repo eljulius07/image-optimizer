@@ -3,8 +3,31 @@
   "version": "1.0.0",
   "description": "Optimizador de imágenes para web — multiplataforma (macOS y Windows)",
   "main": "out/main/index.js",
-  "author": "Julio César",
+  "author": {
+    "name": "eljulius07",
+    "url": "https://github.com/eljulius07"
+  },
   "license": "MIT",
+  "homepage": "https://github.com/eljulius07/image-optimizer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eljulius07/image-optimizer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/eljulius07/image-optimizer/issues"
+  },
+  "keywords": [
+    "image",
+    "optimizer",
+    "webp",
+    "avif",
+    "jpeg",
+    "png",
+    "sharp",
+    "electron",
+    "desktop",
+    "compression"
+  ],
   "private": true,
   "scripts": {
     "dev": "ELECTRON_RUN_AS_NODE= electron-vite dev",

@@ -4,6 +4,7 @@ export const IPC = {
   SELECT_FILE: 'dialog:select-file',
   SAVE_FILE: 'dialog:save-file',
   SHOW_IN_FOLDER: 'shell:show-in-folder',
+  OPEN_EXTERNAL: 'shell:open-external',
 
   // Scanning
   SCAN_FOLDER: 'scan:folder',

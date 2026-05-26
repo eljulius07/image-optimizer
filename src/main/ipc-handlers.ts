@@ -72,6 +72,12 @@ export function registerIpcHandlers(): void {
     shell.showItemInFolder(path);
   });
 
+  ipcMain.handle(IPC.OPEN_EXTERNAL, async (_e, url: string) => {
+    if (/^https?:\/\//i.test(url)) {
+      await shell.openExternal(url);
+    }
+  });
+
   // ---------- Scanning ----------
   ipcMain.handle(
     IPC.SCAN_FOLDER,

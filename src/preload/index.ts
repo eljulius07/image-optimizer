@@ -19,6 +19,8 @@ const api = {
     ipcRenderer.invoke(IPC.SAVE_FILE, suggestedName),
   showInFolder: (path: string): Promise<void> =>
     ipcRenderer.invoke(IPC.SHOW_IN_FOLDER, path),
+  openExternal: (url: string): Promise<void> =>
+    ipcRenderer.invoke(IPC.OPEN_EXTERNAL, url),
 
   scanFolder: (
     folderPath: string,

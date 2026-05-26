@@ -2,6 +2,8 @@ import { Moon, Sun, Monitor } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
 import { cn } from '../../utils/cn';
 
+const isMac = window.api.platform === 'darwin';
+
 const TITLES: Record<string, string> = {
   home: 'Inicio',
   batch: 'Modo Lote — Optimización por Carpeta',
@@ -23,7 +25,12 @@ export function Header() {
   };
 
   return (
-    <header className="titlebar-drag flex h-14 items-center justify-between px-6 border-b border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 backdrop-blur">
+    <header
+      className={cn(
+        'titlebar-drag flex items-center justify-between px-6 border-b border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 backdrop-blur',
+        isMac ? 'h-[5.25rem] pt-7' : 'h-14',
+      )}
+    >
       <h1 className="text-base font-semibold tracking-tight">
         {TITLES[currentView] ?? 'Image Optimizer Pro'}
       </h1>
