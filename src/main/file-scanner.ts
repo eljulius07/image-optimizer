@@ -93,6 +93,31 @@ async function readImageMetadata(filePath: string, rootPath: string): Promise<Im
   };
 }
 
+/**
+ * Read full metadata for a single image at an arbitrary path.
+ * Returns null if the file can't be read or isn't a recognizable image.
+ * Used by the single-image flows where there's no parent folder context.
+ */
+export async function getImageInfoForPath(filePath: string): Promise<ImageFile | null> {
+  try {
+    const stat = await fs.stat(filePath);
+    const meta = await sharp(filePath).metadata();
+    return {
+      id: randomUUID(),
+      path: filePath,
+      name: basename(filePath),
+      relativePath: basename(filePath),
+      format: meta.format ?? extname(filePath).slice(1),
+      width: meta.width ?? 0,
+      height: meta.height ?? 0,
+      sizeBytes: stat.size,
+      hasAlpha: meta.hasAlpha ?? false,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function generateThumbnail(
   filePath: string,
   size = 160,

@@ -1,8 +1,7 @@
 import { Moon, Sun, Monitor } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
 import { cn } from '../../utils/cn';
-
-const isMac = window.api.platform === 'darwin';
+import { isMac } from '../../utils/platform';
 
 const TITLES: Record<string, string> = {
   home: 'Inicio',

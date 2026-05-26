@@ -14,9 +14,16 @@ export interface OptimizeOneInput {
   config: OptimizationConfig;
 }
 
-function resolveTargetFormat(image: ImageFile, config: OptimizationConfig): OutputFormat {
+/**
+ * Resolve the final output format given the user config and the input image format.
+ * When config.outputFormat is 'original', maps the source format to a concrete encoder target.
+ */
+export function resolveTargetFormat(
+  sourceFormat: string,
+  config: OptimizationConfig,
+): OutputFormat {
   if (config.outputFormat !== 'original') return config.outputFormat;
-  const fmt = image.format.toLowerCase();
+  const fmt = sourceFormat.toLowerCase();
   if (fmt === 'jpg' || fmt === 'jpeg' || fmt === 'mozjpeg') return 'jpeg';
   if (fmt === 'png') return 'png';
   if (fmt === 'webp') return 'webp';
@@ -24,7 +31,7 @@ function resolveTargetFormat(image: ImageFile, config: OptimizationConfig): Outp
   return 'jpeg';
 }
 
-function extensionForFormat(format: OutputFormat): string {
+export function extensionForFormat(format: OutputFormat): string {
   switch (format) {
     case 'webp':
       return '.webp';
@@ -41,7 +48,7 @@ function extensionForFormat(format: OutputFormat): string {
 }
 
 export function buildOutputPath(image: ImageFile, config: OptimizationConfig): string {
-  const targetFormat = resolveTargetFormat(image, config);
+  const targetFormat = resolveTargetFormat(image.format, config);
   const ext = extensionForFormat(targetFormat);
   const baseName = basename(image.name, extname(image.name));
   const fileName = `${baseName}${config.fileSuffix || ''}${ext}`;
@@ -158,7 +165,7 @@ export async function optimizeImage(input: OptimizeOneInput): Promise<Optimizati
   try {
     await fs.mkdir(dirname(outputPath), { recursive: true });
 
-    const targetFormat = resolveTargetFormat(image, config);
+    const targetFormat = resolveTargetFormat(image.format, config);
     result.outputFormat = targetFormat === 'original' ? image.format : targetFormat;
 
     const pipeline = pipelineFor(image.path, config, targetFormat, image.hasAlpha);
@@ -184,11 +191,9 @@ export async function optimizeBuffer(
   inputPath: string,
   config: OptimizationConfig,
   hasAlpha: boolean,
+  sourceFormat: string = extname(inputPath).slice(1),
 ): Promise<{ buffer: Buffer; format: OutputFormat; width: number; height: number }> {
-  const targetFormat = resolveTargetFormat(
-    { format: extname(inputPath).slice(1) } as ImageFile,
-    config,
-  );
+  const targetFormat = resolveTargetFormat(sourceFormat, config);
   const pipeline = pipelineFor(inputPath, config, targetFormat, hasAlpha);
   const { data, info } = await pipeline.toBuffer({ resolveWithObject: true });
   return { buffer: data, format: targetFormat, width: info.width, height: info.height };

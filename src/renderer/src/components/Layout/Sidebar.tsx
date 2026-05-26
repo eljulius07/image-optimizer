@@ -9,8 +9,8 @@ import {
 } from 'lucide-react';
 import { useAppStore, type ViewKey } from '../../stores/appStore';
 import { cn } from '../../utils/cn';
+import { isMac } from '../../utils/platform';
 
-const isMac = window.api.platform === 'darwin';
 const REPO_URL = 'https://github.com/eljulius07/image-optimizer';
 const GITHUB_USER_URL = 'https://github.com/eljulius07';
 

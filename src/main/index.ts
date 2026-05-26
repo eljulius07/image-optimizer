@@ -1,6 +1,6 @@
 import { app, BrowserWindow, shell, nativeTheme, Menu } from 'electron';
 import { join } from 'path';
-import { registerIpcHandlers } from './ipc-handlers';
+import { registerIpcHandlers } from './handlers';
 import { getStore } from './store';
 
 const isDev = !app.isPackaged;
