@@ -1,8 +1,58 @@
+# Dependencies
 node_modules
+.pnp
+.pnp.js
+
+# Build outputs
 out
 release
 dist
-.DS_Store
+build/Release
+
+# Logs
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
 .env
-.env.local
+.env.*
+!.env.example
+
+# Code-signing certificates / secrets
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+.electron-builder.env
+
+# Local installers (in case anyone builds outside release/)
+*.dmg
+*.exe
+*.msi
+*.AppImage
+*.snap
+*.deb
+*.rpm
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
+
+# Test / coverage
+coverage
+.nyc_output
+
+# TypeScript build info
+*.tsbuildinfo

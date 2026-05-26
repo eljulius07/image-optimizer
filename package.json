@@ -68,7 +68,7 @@
     "zustand": "^4.5.4"
   },
   "build": {
-    "appId": "com.juliocesar.imageoptimizerpro",
+    "appId": "com.eljulius07.imageoptimizerpro",
     "productName": "Image Optimizer Pro",
     "directories": {
       "buildResources": "build",
