@@ -55,7 +55,7 @@
     "@vitejs/plugin-react": "^4.3.1",
     "autoprefixer": "^10.4.19",
     "clsx": "^2.1.1",
-    "electron": "^31.1.0",
+    "electron": "^43.2.0",
     "electron-builder": "^24.13.3",
     "electron-vite": "^2.3.0",
     "lucide-react": "^0.408.0",
@@ -88,7 +88,9 @@
       "target": [
         {
           "target": "dmg",
-          "arch": ["universal"]
+          "arch": [
+            "universal"
+          ]
         }
       ],
       "icon": "build/icon.icns"
@@ -97,7 +99,9 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "build/icon.ico"
